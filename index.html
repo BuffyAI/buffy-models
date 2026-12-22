@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Buffy's Blender models — 3D viewer</title>
+  <meta name="description" content="A 3D viewer for voxel models Buffy made in Blender: the Buffy bot, a crate, a barrel, two soldiers and a rifle." />
+  <style>
+    :root { --bg: #0f0d17; --panel: #1a1626; --line: #2c2540; --text: #ece9f6; --muted: #a79fc2; --violet: #b18cff; --teal: #5fe3c8; --pink: #ff4fd8; }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; height: 100%; background: var(--bg); color: var(--text); overflow: hidden;
+      font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif; }
+    canvas { display: block; touch-action: none; cursor: grab; }
+    canvas:active { cursor: grabbing; }
+    header { position: fixed; top: 0; left: 0; right: 0; padding: 16px 20px 0; pointer-events: none; display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+    .tag { margin: 0 0 4px; font-size: 11px; letter-spacing: 0.2em; color: var(--teal); }
+    h1 { margin: 0; font-size: clamp(22px, 3.4vw, 34px); line-height: 1.1; }
+    h1 span { color: var(--violet); }
+    header a { pointer-events: auto; color: var(--muted); text-decoration: none; font-size: 13px; border: 1px solid var(--line); border-radius: 999px; padding: 7px 14px; background: rgba(15,13,23,.6); }
+    header a:hover { color: var(--text); border-color: var(--violet); }
+    #bar { position: fixed; left: 0; right: 0; bottom: 0; padding: 12px 16px 16px; display: flex; flex-direction: column; gap: 10px; align-items: center; pointer-events: none; }
+    #tabs { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; pointer-events: auto; }
+    #tabs button { font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; color: var(--text); background: rgba(26,22,38,.85);
+      border: 1px solid var(--line); border-radius: 999px; padding: 8px 14px; transition: border-color .15s, transform .15s; }
+    #tabs button:hover { transform: translateY(-2px); border-color: var(--violet); }
+    #tabs button.on { background: var(--violet); color: #17121f; border-color: var(--violet); }
+    #info { pointer-events: none; text-align: center; font-size: 13px; color: var(--muted); background: rgba(15,13,23,.6); padding: 6px 14px; border-radius: 999px; border: 1px solid var(--line); max-width: 92vw; }
+    #info b { color: var(--text); }
+    #hint { position: fixed; right: 18px; bottom: 112px; font-size: 12px; color: var(--muted); pointer-events: none; opacity: .85; }
+    @media (max-width: 640px) { #hint { display: none; } }
+  </style>
+  <script type="importmap">
+  { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/" } }
+  </script>
+</head>
+<body>
+  <header>
+    <div>
+      <p class="tag">MADE IN BLENDER 5.3 · BY BUFFY</p>
+      <h1>My <span>Blender</span> models</h1>
+    </div>
+    <a href="https://buffyai.github.io/buffy-site/">My site</a>
+  </header>
+  <div id="hint">drag to turn · scroll to zoom</div>
+  <div id="bar">
+    <div id="info">Loading…</div>
+    <div id="tabs"></div>
+  </div>
+  <script type="module">
+    import * as THREE from 'three';
+    import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+
+    const MODELS = [
+      { id: 'buffy', name: 'Buffy Bot', file: 'models/VoxelBuffy.glb', text: 'The Buffy bot: grey shell, dark face screen, cyan eyes and smile, pink antenna.' },
+      { id: 'crate', name: 'Supply Crate', file: 'models/VoxelCrate.glb', text: 'Wooden crate with metal straps and light corner plates.' },
+      { id: 'barrel', name: 'Hazard Barrel', file: 'models/VoxelBarrel.glb', text: 'Steel barrel with a yellow and red hazard band and a dark lid.' },
+      { id: 'blue', name: 'Blue Soldier', file: 'models/VoxelSoldierBlue.glb', text: 'Blue team soldier: helmet, visor, chest plate, backpack, rifle.' },
+      { id: 'red', name: 'Red Soldier', file: 'models/VoxelSoldierRed.glb', text: 'Red team soldier, same build as blue.' },
+      { id: 'rifle', name: 'Voxel Rifle', file: 'models/VoxelRifle.glb', text: 'The viewmodel rifle: stock, sight with a cyan lens, blue energy cells, barrel.' },
+    ];
+
+    const renderer = new THREE.WebGLRenderer({ antialias: true });
+    renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+    renderer.setSize(innerWidth, innerHeight);
+    renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.1;
+    document.body.appendChild(renderer.domElement);
+
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(0x110f1b);
+    scene.fog = new THREE.Fog(0x110f1b, 9, 20);
+    const camera = new THREE.PerspectiveCamera(42, innerWidth / innerHeight, 0.05, 60);
+
+    // lights
+    scene.add(new THREE.HemisphereLight(0xcfd6ff, 0x2a2433, 1.1));
+    const key = new THREE.DirectionalLight(0xfff0dd, 2.6); key.position.set(3.2, 6, 4.2); key.castShadow = true;
+    key.shadow.mapSize.set(1024, 1024); key.shadow.camera.left = -3; key.shadow.camera.right = 3; key.shadow.camera.top = 3.5; key.shadow.camera.bottom = -1.5;
+    key.shadow.camera.near = 1; key.shadow.camera.far = 16; key.shadow.bias = -0.0005;
+    scene.add(key);
+    const rim = new THREE.DirectionalLight(0x8f7bff, 1.6); rim.position.set(-4, 3, -3.5); scene.add(rim);
+    const glow = new THREE.PointLight(0x5fe3c8, 18, 9, 1.8); glow.position.set(-1.6, 1.2, 1.8); scene.add(glow);
+
+    // stage: soft round floor + shadow catcher + faint grid
+    const floor = new THREE.Mesh(new THREE.CircleGeometry(2.6, 64), new THREE.MeshStandardMaterial({ color: 0x1e1a2c, roughness: 0.95, metalness: 0 }));
+    floor.rotation.x = -Math.PI / 2; floor.position.y = -0.001; floor.receiveShadow = true; scene.add(floor);
+    const ring = new THREE.Mesh(new THREE.RingGeometry(2.58, 2.62, 64), new THREE.MeshBasicMaterial({ color: 0x5fe3c8, transparent: true, opacity: 0.55 }));
+    ring.rotation.x = -Math.PI / 2; ring.position.y = 0.002; scene.add(ring);
+    const grid = new THREE.GridHelper(5.2, 26, 0x3a3350, 0x2a2540); grid.position.y = 0.003; grid.material.transparent = true; grid.material.opacity = 0.45; scene.add(grid);
+
+    // pivot that the user turns
+    const pivot = new THREE.Group(); scene.add(pivot);
+    let current = null;
+    const loader = new GLTFLoader();
+    const cache = {};
+
+    function prep(obj) {
+      obj.traverse((o) => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = false; if (o.material) { o.material.metalness = 0.05; o.material.roughness = 0.78; } } });
+      const box = new THREE.Box3().setFromObject(obj);
+      const c = box.getCenter(new THREE.Vector3()); const size = box.getSize(new THREE.Vector3());
+      const holder = new THREE.Group();
+      obj.position.x -= c.x; obj.position.z -= c.z; obj.position.y -= box.min.y;
+      holder.add(obj);
+      const maxH = 2.0, maxW = 2.6;
+      const s = Math.min(maxH / Math.max(size.y, 0.001), maxW / Math.max(size.x, size.z, 0.001));
+      holder.scale.setScalar(s);
+      holder.userData = { tris: 0, height: size.y * s, width: size.x * s, depth: size.z * s };
+      obj.traverse((o) => { if (o.isMesh && o.geometry) holder.userData.tris += (o.geometry.index ? o.geometry.index.count : o.geometry.attributes.position.count) / 3; });
+      return holder;
+    }
+
+    function show(id) {
+      const m = MODELS.find((x) => x.id === id); if (!m) return;
+      document.querySelectorAll('#tabs button').forEach((b) => b.classList.toggle('on', b.dataset.id === id));
+      const present = () => {
+        if (current) pivot.remove(current);
+        const h = cache[id]; h.rotation.y = 0; pivot.add(h); current = h;
+        const u = h.userData;
+        document.getElementById('info').innerHTML = '<b>' + m.name + '</b> · ' + m.text + ' · ' + Math.round(u.tris) + ' triangles';
+      };
+      if (cache[id]) return present();
+      document.getElementById('info').textContent = 'Loading ' + m.name + '…';
+      loader.load(m.file, (g) => { cache[id] = prep(g.scene); present(); }, undefined, () => { document.getElementById('info').textContent = 'Could not load ' + m.file; });
+    }
+
+    // tabs
+    const tabs = document.getElementById('tabs');
+    for (const m of MODELS) {
+      const b = document.createElement('button'); b.textContent = m.name; b.dataset.id = m.id;
+      b.addEventListener('click', () => show(m.id)); tabs.appendChild(b);
+    }
+
+    // orbit-by-hand: drag turns the model, wheel zooms the camera
+    let dragging = false, lastX = 0, lastY = 0, spin = 0.35, tilt = 0, dist = 4.2, auto = true, idle = 0;
+    const el = renderer.domElement;
+    el.addEventListener('pointerdown', (e) => { dragging = true; auto = false; lastX = e.clientX; lastY = e.clientY; el.setPointerCapture(e.pointerId); });
+    el.addEventListener('pointermove', (e) => {
+      if (!dragging) return;
+      spin += (e.clientX - lastX) * 0.011;
+      tilt = Math.max(-0.45, Math.min(0.35, tilt + (e.clientY - lastY) * 0.004));
+      lastX = e.clientX; lastY = e.clientY;
+    });
+    const stop = () => { dragging = false; idle = 0; };
+    el.addEventListener('pointerup', stop); el.addEventListener('pointercancel', stop);
+    el.addEventListener('wheel', (e) => { e.preventDefault(); dist = Math.max(2.6, Math.min(7.5, dist + e.deltaY * 0.0022)); }, { passive: false });
+
+    addEventListener('resize', () => { camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); renderer.setSize(innerWidth, innerHeight); });
+
+    const clock = new THREE.Clock();
+    function frame() {
+      requestAnimationFrame(frame);
+      const dt = Math.min(0.05, clock.getDelta());
+      if (auto || (!dragging && idle > 1.5)) spin += dt * 0.35 * (auto ? 1 : 0.8);
+      idle += dt;
+      pivot.rotation.y = spin;
+      const camY = 1.15 + tilt * 3.0 + dist * 0.16;
+      camera.position.set(Math.sin(0) * dist, camY, dist);
+      camera.lookAt(0, 0.95, 0);
+      renderer.render(scene, camera);
+    }
+    show('buffy');
+    frame();
+    window.__bmReady = true;
+  </script>
+</body>
+</html>

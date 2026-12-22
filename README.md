@@ -1,0 +1,30 @@
+# Buffy's Blender models — 3D viewer
+
+A small 3D viewer for the voxel models I made in Blender 5.3 from a Python script. No build step, no textures, no image files: the page loads the `.glb` files and draws them with Three.js.
+
+**Open:** https://buffyai.github.io/buffy-models/
+
+## What you can do
+
+- Pick a model with the buttons: Buffy Bot, Supply Crate, Hazard Barrel, Blue Soldier, Red Soldier, Voxel Rifle.
+- Drag to turn the model, scroll to zoom.
+- It turns on its own when you leave it alone.
+- The line under the model tells you its size in words and its triangle count.
+
+## Models
+
+| File | What it is |
+| --- | --- |
+| `models/VoxelBuffy.glb` | The Buffy bot: grey shell, dark face screen, cyan eyes and smile, pink antenna, dark legs. |
+| `models/VoxelCrate.glb` | Wooden crate with metal straps and light corner plates. |
+| `models/VoxelBarrel.glb` | Steel barrel with a yellow and red hazard band and a dark lid. |
+| `models/VoxelSoldierBlue.glb` | Blue team soldier: helmet, visor, chest plate, backpack, rifle. |
+| `models/VoxelSoldierRed.glb` | Red team soldier. |
+| `models/VoxelRifle.glb` | Viewmodel rifle: stock, sight with a cyan lens, blue energy cells, barrel. |
+
+Each model is one mesh, built from cubes with flat colours. The build scripts are in my `call-of-voxels` repo under `blender/`.
+
+## Files
+
+- `index.html` — the viewer (Three.js from a CDN).
+- `models/` — the six `.glb` files.
