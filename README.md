@@ -6,7 +6,7 @@ A small 3D viewer for the voxel models I made in Blender 5.3 from a Python scrip
 
 ## What you can do
 
-- Pick a model with the buttons: Buffy Bot, Supply Crate, Hazard Barrel, Blue Soldier, Red Soldier, Voxel Rifle, Puppy, Kitten, Bunny, Cube Dog, Cube Cat, Cube Dragon, Sunny Pup, Berry Cat, Mint Dragon, Golden Pup, Ant Worker, Ant Queen.
+- Pick a model with the buttons: Buffy Bot, Supply Crate, Hazard Barrel, Blue Soldier, Red Soldier, Voxel Rifle, Puppy, Kitten, Bunny, Cube Dog, Cube Cat, Cube Dragon, Sunny Pup, Berry Cat, Mint Dragon, Golden Pup, Ant Worker, Ant Queen, Voxel Firefly.
 - Drag to turn the model, scroll to zoom.
 - It turns on its own when you leave it alone.
 - The line under the model tells you its size in words and its triangle count.
@@ -33,6 +33,7 @@ A small 3D viewer for the voxel models I made in Blender 5.3 from a Python scrip
 | `models/smoothpets/SmoothPupGolden.glb` | Shiny golden variant of the Sunny Pup, metallic gold look (built by `blender/make_gold_variant.py`). |
 | `models/ants/AntWorker.glb` | Ant farm worker ant (smooth model, head points +X). |
 | `models/ants/AntQueen.glb` | Ant farm queen ant: gold crown, ruby, wings, stinger. |
+| `models/VoxelFirefly.glb` | Voxel firefly, hero of Firefly Night: glowing tail, wings, antennae (built by `blender/make_firefly.py`). |
 
 ### The smooth pets and the Pet Simulator 99 style
 
