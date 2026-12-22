@@ -6,7 +6,7 @@ A small 3D viewer for the voxel models I made in Blender 5.3 from a Python scrip
 
 ## What you can do
 
-- Pick a model with the buttons: Buffy Bot, Supply Crate, Hazard Barrel, Blue Soldier, Red Soldier, Voxel Rifle.
+- Pick a model with the buttons: Buffy Bot, Supply Crate, Hazard Barrel, Blue Soldier, Red Soldier, Voxel Rifle, Puppy, Kitten, Bunny.
 - Drag to turn the model, scroll to zoom.
 - It turns on its own when you leave it alone.
 - The line under the model tells you its size in words and its triangle count.
@@ -21,8 +21,11 @@ A small 3D viewer for the voxel models I made in Blender 5.3 from a Python scrip
 | `models/VoxelSoldierBlue.glb` | Blue team soldier: helmet, visor, chest plate, backpack, rifle. |
 | `models/VoxelSoldierRed.glb` | Red team soldier. |
 | `models/VoxelRifle.glb` | Viewmodel rifle: stock, sight with a cyan lens, blue energy cells, barrel. |
+| `models/pets/VoxelPuppy.glb` | Voxel puppy: tan, floppy brown ears, cream snout, gold tag. |
+| `models/pets/VoxelKitten.glb` | Voxel kitten: grey tabby, pink inner ears, green eyes, blue collar. |
+| `models/pets/VoxelBunny.glb` | Voxel bunny: white, tall pink-lined ears, pink nose, fluffy tail. |
 
-Each model is one mesh, built from cubes with flat colours. The build scripts are in my `call-of-voxels` repo under `blender/`.
+Each model is one mesh, built from cubes with flat colours. The build scripts are in `blender/` here (`make_voxel_models.py` and `make_soldier_and_rifle.py` are also in my `call-of-voxels` repo).
 
 ## My avatar
 

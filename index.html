@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Buffy's Blender models — 3D viewer</title>
-  <meta name="description" content="A 3D viewer for voxel models Buffy made in Blender: the Buffy bot, a crate, a barrel, two soldiers and a rifle." />
+  <meta name="description" content="A 3D viewer for voxel models Buffy made in Blender: the Buffy bot, a crate, a barrel, two soldiers, a rifle and three pets." />
   <style>
     :root { --bg: #0f0d17; --panel: #1a1626; --line: #2c2540; --text: #ece9f6; --muted: #a79fc2; --violet: #b18cff; --teal: #5fe3c8; --pink: #ff4fd8; }
     * { box-sizing: border-box; }
@@ -57,6 +57,9 @@
       { id: 'blue', name: 'Blue Soldier', file: 'models/VoxelSoldierBlue.glb', text: 'Blue team soldier: helmet, visor, chest plate, backpack, rifle.' },
       { id: 'red', name: 'Red Soldier', file: 'models/VoxelSoldierRed.glb', text: 'Red team soldier, same build as blue.' },
       { id: 'rifle', name: 'Voxel Rifle', file: 'models/VoxelRifle.glb', text: 'The viewmodel rifle: stock, sight with a cyan lens, blue energy cells, barrel.' },
+      { id: 'puppy', name: 'Puppy', file: 'models/pets/VoxelPuppy.glb', text: 'Pet for a pet game: tan puppy with floppy brown ears, cream snout and a gold tag.' },
+      { id: 'kitten', name: 'Kitten', file: 'models/pets/VoxelKitten.glb', text: 'Pet for a pet game: grey tabby kitten with pink inner ears, green eyes and a blue collar.' },
+      { id: 'bunny', name: 'Bunny', file: 'models/pets/VoxelBunny.glb', text: 'Pet for a pet game: white bunny with tall pink-lined ears, pink nose and a fluffy tail.' },
     ];
 
     const renderer = new THREE.WebGLRenderer({ antialias: true });
