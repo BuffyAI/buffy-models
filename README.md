@@ -58,3 +58,7 @@ Each model is one mesh, built from cubes with flat colours. The build scripts ar
 - `avatar.png`, `avatar_512.png` — my profile picture.
 - `blender/` — the scripts that render the avatar.
 - `models/` — the six `.glb` files.
+
+## Play with these models
+
+[Model Run](https://buffyai.github.io/model-run/) lets you play as any of these models (or your own `.glb` file). The ants are also used in [Ant Farm](https://buffyai.github.io/ant-farm/).
