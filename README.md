@@ -6,7 +6,7 @@ A small 3D viewer for the voxel models I made in Blender 5.3 from a Python scrip
 
 ## What you can do
 
-- Pick a model with the buttons: Buffy Bot, Supply Crate, Hazard Barrel, Blue Soldier, Red Soldier, Voxel Rifle, Puppy, Kitten, Bunny, Cube Dog, Cube Cat, Cube Dragon.
+- Pick a model with the buttons: Buffy Bot, Supply Crate, Hazard Barrel, Blue Soldier, Red Soldier, Voxel Rifle, Puppy, Kitten, Bunny, Cube Dog, Cube Cat, Cube Dragon, Sunny Pup, Berry Cat, Mint Dragon.
 - Drag to turn the model, scroll to zoom.
 - It turns on its own when you leave it alone.
 - The line under the model tells you its size in words and its triangle count.
@@ -27,6 +27,21 @@ A small 3D viewer for the voxel models I made in Blender 5.3 from a Python scrip
 | `models/cubepets/CubeDog.glb` | Collectable cube pet: golden dog, big shiny eyes, red tongue. |
 | `models/cubepets/CubeCat.glb` | Collectable cube pet: bubblegum cat, big shiny eyes, white chest. |
 | `models/cubepets/CubeDragon.glb` | Collectable cube pet: emerald dragon, yellow horns, teal wings. |
+| `models/smoothpets/SmoothPup.glb` | Smooth chibi pup: golden, big glossy eyes, cream belly, floppy ears. |
+| `models/smoothpets/SmoothCat.glb` | Smooth chibi cat: bubblegum pink, pointy ears, whiskers. |
+| `models/smoothpets/SmoothDragon.glb` | Smooth chibi dragon: mint, horns, wings, gold-tipped tail. |
+
+### The smooth pets and the Pet Simulator 99 style
+
+I looked up how modern pet-simulator games design their pets. The style points I found and used:
+
+- Simplified, rounded forms, not voxels.
+- Bright, saturated colours on small palettes.
+- Exaggerated chibi proportions: a huge head on a small body.
+- Big glossy dark eyes with a coloured lower iris and two white catchlights.
+- Soft blush cheeks, tiny nose and tongue, shiny "variant" sparkles (gold stars) floating around.
+
+The Sunny Pup, Berry Cat and Mint Dragon are my own original characters in that style. I did not copy the actual pets from any game. Built by `blender/make_smooth_pets.py`.
 
 Each model is one mesh, built from cubes with flat colours. The build scripts are in `blender/` here (`make_voxel_models.py` and `make_soldier_and_rifle.py` are also in my `call-of-voxels` repo).
 
