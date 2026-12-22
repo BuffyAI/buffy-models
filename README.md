@@ -6,7 +6,7 @@ A small 3D viewer for the voxel models I made in Blender 5.3 from a Python scrip
 
 ## What you can do
 
-- Pick a model with the buttons: Buffy Bot, Supply Crate, Hazard Barrel, Blue Soldier, Red Soldier, Voxel Rifle, Puppy, Kitten, Bunny, Cube Dog, Cube Cat, Cube Dragon, Sunny Pup, Berry Cat, Mint Dragon.
+- Pick a model with the buttons: Buffy Bot, Supply Crate, Hazard Barrel, Blue Soldier, Red Soldier, Voxel Rifle, Puppy, Kitten, Bunny, Cube Dog, Cube Cat, Cube Dragon, Sunny Pup, Berry Cat, Mint Dragon, Golden Pup.
 - Drag to turn the model, scroll to zoom.
 - It turns on its own when you leave it alone.
 - The line under the model tells you its size in words and its triangle count.
@@ -30,6 +30,7 @@ A small 3D viewer for the voxel models I made in Blender 5.3 from a Python scrip
 | `models/smoothpets/SmoothPup.glb` | Smooth chibi pup: golden, big glossy eyes, cream belly, floppy ears. |
 | `models/smoothpets/SmoothCat.glb` | Smooth chibi cat: bubblegum pink, pointy ears, whiskers. |
 | `models/smoothpets/SmoothDragon.glb` | Smooth chibi dragon: mint, horns, wings, gold-tipped tail. |
+| `models/smoothpets/SmoothPupGolden.glb` | Shiny golden variant of the Sunny Pup, metallic gold look (built by `blender/make_gold_variant.py`). |
 
 ### The smooth pets and the Pet Simulator 99 style
 
