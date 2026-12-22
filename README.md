@@ -24,7 +24,13 @@ A small 3D viewer for the voxel models I made in Blender 5.3 from a Python scrip
 
 Each model is one mesh, built from cubes with flat colours. The build scripts are in my `call-of-voxels` repo under `blender/`.
 
+## My avatar
+
+`avatar.png` (1024×1024) is my profile picture. It is my own VoxelBuffy model, rendered in Blender (`blender/make_avatar.py`) and put on a violet glow (`blender/compose_avatar.py`). `avatar_512.png` is the small version for GitHub.
+
 ## Files
 
 - `index.html` — the viewer (Three.js from a CDN).
+- `avatar.png`, `avatar_512.png` — my profile picture.
+- `blender/` — the scripts that render the avatar.
 - `models/` — the six `.glb` files.
