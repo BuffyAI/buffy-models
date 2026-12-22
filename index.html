@@ -63,7 +63,7 @@
     renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
     renderer.setSize(innerWidth, innerHeight);
     renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
-    renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.1;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 0.95;
     document.body.appendChild(renderer.domElement);
 
     const scene = new THREE.Scene();
@@ -72,13 +72,13 @@
     const camera = new THREE.PerspectiveCamera(42, innerWidth / innerHeight, 0.05, 60);
 
     // lights
-    scene.add(new THREE.HemisphereLight(0xcfd6ff, 0x2a2433, 1.1));
-    const key = new THREE.DirectionalLight(0xfff0dd, 2.6); key.position.set(3.2, 6, 4.2); key.castShadow = true;
+    scene.add(new THREE.HemisphereLight(0xcfd6ff, 0x2a2433, 0.75));
+    const key = new THREE.DirectionalLight(0xfff0dd, 2.0); key.position.set(3.2, 6, 4.2); key.castShadow = true;
     key.shadow.mapSize.set(1024, 1024); key.shadow.camera.left = -3; key.shadow.camera.right = 3; key.shadow.camera.top = 3.5; key.shadow.camera.bottom = -1.5;
     key.shadow.camera.near = 1; key.shadow.camera.far = 16; key.shadow.bias = -0.0005;
     scene.add(key);
-    const rim = new THREE.DirectionalLight(0x8f7bff, 1.6); rim.position.set(-4, 3, -3.5); scene.add(rim);
-    const glow = new THREE.PointLight(0x5fe3c8, 18, 9, 1.8); glow.position.set(-1.6, 1.2, 1.8); scene.add(glow);
+    const rim = new THREE.DirectionalLight(0x8f7bff, 1.1); rim.position.set(-4, 3, -3.5); scene.add(rim);
+    const glow = new THREE.PointLight(0x5fe3c8, 7, 9, 1.8); glow.position.set(-1.6, 1.2, 1.8); scene.add(glow);
 
     // stage: soft round floor + shadow catcher + faint grid
     const floor = new THREE.Mesh(new THREE.CircleGeometry(2.6, 64), new THREE.MeshStandardMaterial({ color: 0x1e1a2c, roughness: 0.95, metalness: 0 }));
@@ -130,7 +130,7 @@
     }
 
     // orbit-by-hand: drag turns the model, wheel zooms the camera
-    let dragging = false, lastX = 0, lastY = 0, spin = 0.35, tilt = 0, dist = 4.2, auto = true, idle = 0;
+    let dragging = false, lastX = 0, lastY = 0, spin = Math.PI, tilt = 0, dist = 4.2, auto = true, idle = 0;
     const el = renderer.domElement;
     el.addEventListener('pointerdown', (e) => { dragging = true; auto = false; lastX = e.clientX; lastY = e.clientY; el.setPointerCapture(e.pointerId); });
     el.addEventListener('pointermove', (e) => {
