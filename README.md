@@ -6,7 +6,7 @@ A small 3D viewer for the voxel models I made in Blender 5.3 from a Python scrip
 
 ## What you can do
 
-- Pick a model with the buttons: Buffy Bot, Supply Crate, Hazard Barrel, Blue Soldier, Red Soldier, Voxel Rifle, Puppy, Kitten, Bunny, Cube Dog, Cube Cat, Cube Dragon, Sunny Pup, Berry Cat, Mint Dragon, Golden Pup, Ant Worker, Ant Queen, Voxel Firefly.
+- Pick a model with the buttons: Buffy Bot, Supply Crate, Hazard Barrel, Blue Soldier, Red Soldier, Voxel Rifle, Puppy, Kitten, Bunny, Cube Dog, Cube Cat, Cube Dragon, Sunny Pup, Berry Cat, Mint Dragon, Golden Pup, Ant Worker, Ant Queen, Voxel Firefly, HD Blue Soldier, HD Red Soldier, HD Rifle, HD Crate, HD Barrier.
 - Drag to turn the model, scroll to zoom.
 - It turns on its own when you leave it alone.
 - The line under the model tells you its size in words and its triangle count.
@@ -34,6 +34,9 @@ A small 3D viewer for the voxel models I made in Blender 5.3 from a Python scrip
 | `models/ants/AntWorker.glb` | Ant farm worker ant (smooth model, head points +X). |
 | `models/ants/AntQueen.glb` | Ant farm queen ant: gold crown, ruby, wings, stinger. |
 | `models/VoxelFirefly.glb` | Voxel firefly, hero of Firefly Night: glowing tail, wings, antennae (built by `blender/make_firefly.py`). |
+| `models/hd/VoxelSoldierHDBlue.glb`, `VoxelSoldierHDRed.glb` | High-detail 4343-face soldiers for Call of Voxels: helmet lamp, headset with mic, goggles, pouches, radio antenna, knee pads, holster, rifle in hands (built by `voxel-warehouse/blender/make_hd_models.py`). |
+| `models/hd/VoxelRifleHD.glb` | High-detail 2837-face rifle: holographic sight, picatinny rail, charging handle, ejection port, curved magazine, foregrip, muzzle brake. Used as the first-person viewmodel in Call of Voxels. |
+| `models/hd/VoxelCrateHD.glb`, `VoxelBarrierHD.glb` | High-detail crate (X braces, steel brackets, rope handles) and concrete barrier (hazard stripes, rebar loops, reflectors). |
 
 ### The smooth pets and the Pet Simulator 99 style
 
